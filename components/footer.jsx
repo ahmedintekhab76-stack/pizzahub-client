@@ -19,8 +19,8 @@ export function Footer() {
         <div className="space-y-2 text-sm">
           <h3 className="text-base font-bold">Contact</h3>
           <p>Chattogram, Bangladesh</p>
-          <p>support@pizzahub.com</p>
-          <p>+880 1700-000000</p>
+          <p>ahmedintekhab76@gmail.com</p>
+          <p>+880 1861192101</p>
         </div>
         <div>
           <h3 className="text-base font-bold">Follow Us</h3>
