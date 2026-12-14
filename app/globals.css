@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Pizza theme colours */
+:root {
+  --bg: #fff7ec;
+  --fg: #2a1a14;
+  --card: #ffffff;
+  --muted: #76645a;
+  --border: #efdcc4;
+  --primary: #b92d18;
+  --primary-hover: #99230f;
+  --accent: #f28c22;
+}
+.dark {
+  --bg: #17100d;
+  --fg: #fbeedd;
+  --card: #231915;
+  --muted: #bda89a;
+  --border: #3d2c24;
+  --primary: #d8432b;
+  --primary-hover: #e85a41;
+  --accent: #ffa23f;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-accent: var(--accent);
+  --font-sans: "Figtree Variable", sans-serif;
+  --font-display: "Bricolage Grotesque Variable", sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+}
+h1, h2, h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+a, button, select { cursor: pointer; }
