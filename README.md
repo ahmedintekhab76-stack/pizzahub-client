@@ -3,9 +3,8 @@
 PizzaHub is a role-based pizza ordering and delivery platform for customers, restaurants and admins.
 
 ## Links
-- Live site: ADD_LINK
-- Client repository: ADD_LINK
-- Server repository: ADD_LINK
+- Live site: https://pizzahub-intekhab.netlify.app/
+- Server repository: https://github.com/ahmedintekhab76-stack/pizzahub-server
 
 ## Features
 - Email/password and Google sign in (Better Auth), Customer and Vendor roles
