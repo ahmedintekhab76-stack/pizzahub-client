@@ -24,7 +24,7 @@ export function Hero() {
           animate={{ opacity: 1, rotate: 0 }}
           transition={{ duration: 0.9 }}
         >
-          <img src="/images/pepperoni.svg" alt="Pepperoni pizza" className="aspect-square w-full object-cover" />
+          <img src="/images/pepperoni.jpg" alt="Pepperoni pizza" className="aspect-square w-full object-cover" />
         </motion.div>
       </div>
     </section>

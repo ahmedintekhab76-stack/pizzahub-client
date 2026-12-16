@@ -4,7 +4,7 @@ import { Card } from "@/components/ui/card";
 import { CATEGORIES } from "@/lib/utils";
 import { Reveal, SectionHeading } from "./reveal";
 
-const categoryImages = ["margherita", "veggie", "meat", "truffle", "bread", "cake"];
+const categoryImages = ["margherita.jpg", "veggie.jpg", "meat.jpg", "truffle.jpg", "bread.jpg", "cake.jpg"];
 
 export function Categories() {
   return (
@@ -14,7 +14,7 @@ export function Categories() {
         {CATEGORIES.map((name, i) => (
           <Link key={name} href={`/menu?category=${encodeURIComponent(name)}`}>
             <Card className="h-full overflow-hidden text-center transition-transform hover:-translate-y-1">
-              <img src={`/images/${categoryImages[i]}.svg`} alt="" className="aspect-square w-full object-cover" />
+              <img src={`/images/${categoryImages[i]}`} alt="" className="aspect-square w-full object-cover" />
               <p className="p-3 text-sm font-bold">{name}</p>
             </Card>
           </Link>
