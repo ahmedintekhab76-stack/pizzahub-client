@@ -2,26 +2,32 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Pizza theme colours */
+/* "Ember" colour grade: charred crust, tomato red, melted-cheese amber */
 :root {
-  --bg: #fff7ec;
-  --fg: #2a1a14;
-  --card: #ffffff;
-  --muted: #76645a;
-  --border: #efdcc4;
-  --primary: #b92d18;
-  --primary-hover: #99230f;
-  --accent: #f28c22;
+  --bg: #fff3e0;
+  --fg: #2a1710;
+  --card: #fffaf1;
+  --muted: #7a6252;
+  --border: #ecd3b0;
+  --primary: #c8321c;
+  --primary-hover: #a92613;
+  --accent: #f0891f;
+  --grad: linear-gradient(135deg, #c52f19 0%, #ee5a1e 100%);
+  --grad-text: linear-gradient(100deg, #d8381f 0%, #e57a10 100%);
+  --grain: 0.07;
 }
 .dark {
-  --bg: #17100d;
-  --fg: #fbeedd;
-  --card: #231915;
-  --muted: #bda89a;
-  --border: #3d2c24;
-  --primary: #d8432b;
-  --primary-hover: #e85a41;
-  --accent: #ffa23f;
+  --bg: #120b08;
+  --fg: #fbefdf;
+  --card: #1c130f;
+  --muted: #b9a190;
+  --border: #35251c;
+  --primary: #e0442a;
+  --primary-hover: #f2573b;
+  --accent: #ffb347;
+  --grad: linear-gradient(135deg, #c9301a 0%, #f0661f 100%);
+  --grad-text: linear-gradient(100deg, #ff7a45 0%, #ffc15a 100%);
+  --grain: 0.05;
 }
 
 @theme inline {
@@ -38,12 +44,81 @@
 }
 
 body {
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(60rem 36rem at 88% -8%, color-mix(in srgb, var(--primary) 16%, transparent), transparent),
+    radial-gradient(48rem 30rem at -8% 18%, color-mix(in srgb, var(--accent) 10%, transparent), transparent);
+  background-repeat: no-repeat;
   color: var(--fg);
   font-family: var(--font-sans);
 }
 h1, h2, h3 {
   font-family: var(--font-display);
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
 }
-a, button, select { cursor: pointer; }
+a, button, select, summary { cursor: pointer; }
+html { scroll-behavior: smooth; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Film grain on top of everything: part of the colour grading */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: var(--grain);
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Gradient helpers */
+.bg-ember { background-image: var(--grad); }
+.text-ember {
+  background-image: var(--grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Warm grade for food photos */
+.photo-warm { filter: saturate(1.1) contrast(1.04) sepia(0.06); }
+
+/* Soft light that follows the mouse inside a card */
+.spot { position: relative; isolation: isolate; }
+.spot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 24%, transparent), transparent 62%);
+}
+.spot:hover::before { opacity: 1; }
+
+/* Category strip */
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee-track { display: flex; width: max-content; animation: marquee 45s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+/* Slow turning ring behind the hero pizza */
+@keyframes orbit { to { transform: rotate(360deg); } }
+.ring-spin { animation: orbit 30s linear infinite; }
+
+/* Loading skeleton */
+@keyframes shimmer { to { background-position: -200% 0; } }
+.skeleton {
+  background: linear-gradient(100deg, var(--border) 30%, color-mix(in srgb, var(--border) 50%, var(--card)) 50%, var(--border) 70%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee-track, .ring-spin, .skeleton { animation: none; }
+}
