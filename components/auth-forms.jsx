@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Photo } from "@/components/photo";
 import { Field, Input, NativeSelect } from "@/components/ui/form";
 
 // Only allow paths inside our own website as the redirect target
@@ -29,8 +30,17 @@ function GoogleButton({ callbackURL }) {
 
 function Shell({ title, children }) {
   return (
-    <div className="mx-auto max-w-md px-4 py-12">
-      <Card className="space-y-5 p-7">
+    <div className="mx-auto grid max-w-5xl items-stretch gap-6 px-4 py-12 md:grid-cols-2">
+      {/* Picture side: hidden on small screens */}
+      <div className="relative hidden overflow-hidden rounded-3xl md:block">
+        <Photo src="/images/margherita.jpg" alt="" className="photo-warm absolute inset-0 size-full object-cover" />
+        <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/30 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 space-y-3 p-8 text-white">
+          <h2 className="text-3xl font-extrabold">Your next slice is a few taps away.</h2>
+          <p className="text-white/80">Order ahead, follow the status and support local pizza shops.</p>
+        </div>
+      </div>
+      <Card className="space-y-5 self-center p-7">
         <h1 className="text-center text-3xl font-extrabold">{title}</h1>
         {children}
       </Card>
