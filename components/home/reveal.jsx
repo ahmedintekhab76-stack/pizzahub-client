@@ -44,13 +44,35 @@ export function StaggerItem({ children, className }) {
   );
 }
 
+// Words slide up one by one when the heading scrolls into view
+export function SplitWords({ text, className }) {
+  return (
+    <span className={className} aria-label={text}>
+      {text.split(" ").map((word, i) => (
+        <span key={i} aria-hidden="true" className="inline-block overflow-hidden pb-[0.12em] align-bottom">
+          <motion.span
+            className="inline-block"
+            initial={{ y: "110%" }}
+            whileInView={{ y: 0 }}
+            viewport={{ once: true, amount: 0.8 }}
+            transition={{ duration: 0.6, delay: i * 0.07, ease: [0.2, 0.7, 0.2, 1] }}
+          >
+            {word}
+          </motion.span>
+          {"\u00a0"}
+        </span>
+      ))}
+    </span>
+  );
+}
+
 // Same heading style for every section: small label, big title, text
 export function SectionHeading({ eyebrow, title, text, href, linkLabel }) {
   return (
     <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
       <div>
         {eyebrow && <p className="mb-2 text-sm font-bold uppercase tracking-[0.18em] text-primary">{eyebrow}</p>}
-        <h2 className="text-3xl font-extrabold sm:text-4xl">{title}</h2>
+        <h2 className="text-3xl font-extrabold sm:text-4xl"><SplitWords text={title} /></h2>
         {text && <p className="mt-2 max-w-xl text-muted">{text}</p>}
       </div>
       {href && (
