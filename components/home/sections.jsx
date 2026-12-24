@@ -1,13 +1,15 @@
 "use client";
 import Link from "next/link";
-import { ArrowUpRight, BadgeCheck, CalendarCheck, Clock, Crown, Search, ShieldCheck, Store, Truck, UtensilsCrossed } from "lucide-react";
+import { ArrowUpRight, CalendarCheck, Search, Truck, UtensilsCrossed } from "lucide-react";
 import { motion } from "motion/react";
 import { Button } from "@/components/ui/button";
 import { Magnetic } from "@/components/magnetic";
 import { Photo } from "@/components/photo";
-import { SpotCard } from "@/components/spot-card";
+import { Tilt } from "@/components/tilt";
 import { CATEGORIES } from "@/lib/utils";
 import { Reveal, SectionHeading, Stagger, StaggerItem } from "./reveal";
+
+export { WhyChoose } from "./why-choose";
 
 const categoryImages = ["margherita.jpg", "veggie.jpg", "meat.jpg", "truffle.jpg", "bread.jpg", "cake.jpg"];
 
@@ -40,6 +42,7 @@ export function Categories() {
       <Stagger className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
         {CATEGORIES.map((name, i) => (
           <StaggerItem key={name} className="h-full">
+            <Tilt>
             <Link href={`/menu?category=${encodeURIComponent(name)}`} className="group relative block aspect-[3/4] overflow-hidden rounded-2xl border border-border">
               <Photo src={`/images/${categoryImages[i]}`} className="photo-warm size-full object-cover transition-transform duration-500 group-hover:scale-110" />
               <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/20 to-transparent" />
@@ -49,34 +52,7 @@ export function Categories() {
                 <ArrowUpRight className="size-5 shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
               </div>
             </Link>
-          </StaggerItem>
-        ))}
-      </Stagger>
-    </Reveal>
-  );
-}
-
-const reasons = [
-  { icon: Store, title: "Local restaurants", text: "Support pizza shops from your own area. Every vendor is a real restaurant owner.", big: true },
-  { icon: BadgeCheck, title: "Reviewed menus", text: "Every item is checked by an admin before you see it." },
-  { icon: Clock, title: "Order ahead", text: "Pick the delivery date that suits you." },
-  { icon: ShieldCheck, title: "Secure accounts", text: "Your orders are visible only to you and the restaurant." },
-  { icon: Crown, title: "Premium shops first", text: "Restaurants with a Premium plan are featured on the home page." },
-  { icon: Truck, title: "Clear order status", text: "Follow every order from pending to accepted on a simple timeline.", big: true },
-];
-
-export function WhyChoose() {
-  return (
-    <Reveal className="mx-auto max-w-7xl px-4 py-12">
-      <SectionHeading eyebrow="Why us" title="Why Choose PizzaHub?" text="Simple ordering you can trust." />
-      <Stagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {reasons.map(({ icon: Icon, title, text, big }, i) => (
-          <StaggerItem key={title} className={big ? "lg:col-span-2" : ""}>
-            <SpotCard className={`h-full p-6 ${i === 0 ? "border-transparent bg-ember text-white" : ""}`}>
-              <Icon className={`size-8 ${i === 0 ? "text-white" : "text-primary"}`} />
-              <h3 className="mt-4 text-xl font-bold">{title}</h3>
-              <p className={`mt-2 text-sm ${i === 0 ? "text-white/85" : "text-muted"}`}>{text}</p>
-            </SpotCard>
+            </Tilt>
           </StaggerItem>
         ))}
       </Stagger>
@@ -128,8 +104,8 @@ export function FinalCta() {
           <h2 className="text-3xl font-extrabold sm:text-4xl">Hungry yet?</h2>
           <p className="mt-3 text-white/85">Pick a pizza, choose a date and let the restaurant do the rest.</p>
           <Magnetic className="mt-6">
-            <Button asChild className="bg-white text-[#8f1f10] shadow-none hover:bg-white">
-              <Link href="/menu">Explore Pizza Menu</Link>
+            <Button asChild fx="arrow" className="bg-white text-[#8f1f10] shadow-none hover:bg-white">
+              <Link href="/menu">Explore Pizza Menu <ArrowUpRight className="size-4" /></Link>
             </Button>
           </Magnetic>
         </div>
