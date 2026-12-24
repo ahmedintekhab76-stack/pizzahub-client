@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MapPin, Star, Store } from "lucide-react";
+import { ArrowRight, MapPin, Star, Store } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Photo } from "@/components/photo";
 import { SpotCard } from "@/components/spot-card";
@@ -37,8 +37,8 @@ export function ItemCard({ item }) {
           <MapPin className="size-4 shrink-0" /> <span className="line-clamp-1">{item.location}</span>
         </p>
         {/* A logged-out visitor is redirected to Sign In by the details page */}
-        <Button asChild size="sm" className="mt-auto">
-          <Link href={`/menu/${item._id}`}>View Details</Link>
+        <Button asChild size="sm" fx="arrow" className="mt-auto">
+          <Link href={`/menu/${item._id}`}>View Details <ArrowRight className="size-4" /></Link>
         </Button>
       </div>
     </SpotCard>

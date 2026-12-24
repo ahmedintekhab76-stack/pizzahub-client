@@ -87,7 +87,7 @@ function Details({ item, user }) {
             ) : open ? (
               <OrderForm item={item} user={user} />
             ) : (
-              <Button onClick={openForm}>Order this item</Button>
+              <Button fx="key" onClick={openForm}>Order this item</Button>
             )}
           </div>
         </div>
@@ -102,7 +102,7 @@ function Details({ item, user }) {
             <p className="line-clamp-1 text-sm font-bold">{item.itemName}</p>
             <p className="font-display font-bold text-primary">{money(item.price)}</p>
           </div>
-          <Button onClick={openForm}>Order</Button>
+          <Button fx="key" onClick={openForm}>Order</Button>
         </div>
       )}
     </>
@@ -156,7 +156,7 @@ function OrderForm({ item, user }) {
         </div>
         <Field label="Delivery Address"><Input name="deliveryAddress" defaultValue={user.address || ""} maxLength={300} required /></Field>
         <Field label="Additional Message / Special Instructions"><Textarea name="message" maxLength={500} /></Field>
-        <Button disabled={busy} className="w-full sm:w-auto">{busy ? "Processing order..." : "Place Order"}</Button>
+        <Button fx="key" disabled={busy} className="w-full sm:w-auto">{busy ? "Processing order..." : "Place Order"}</Button>
       </form>
     </Card>
   );
