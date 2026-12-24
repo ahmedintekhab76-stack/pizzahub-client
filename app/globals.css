@@ -118,7 +118,91 @@ body::after {
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
+/* ---------- Button motion kit: every button type moves differently ---------- */
+/* shine: a light streak sweeps across (default buttons) */
+.fx-shine { position: relative; overflow: hidden; }
+.fx-shine::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.45) 50%, transparent 70%);
+  transform: translateX(-130%);
+}
+.fx-shine:hover::after { transform: translateX(130%); transition: transform .75s ease; }
+
+/* slide: colour floods in from the left (outline buttons) */
+.fx-slide { position: relative; overflow: hidden; isolation: isolate; }
+.fx-slide::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; background: var(--grad);
+  transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.7,0,.2,1);
+}
+.fx-slide:hover:not(:disabled)::before { transform: scaleX(1); }
+.fx-slide:hover:not(:disabled) { color: #fff; border-color: transparent; }
+
+/* underline: a bar grows from the centre (ghost buttons) */
+.fx-underline { position: relative; }
+.fx-underline::after {
+  content: ""; position: absolute; left: 18%; right: 18%; bottom: 5px; height: 2px; border-radius: 2px;
+  background: var(--grad); transform: scaleX(0); transition: transform .3s ease;
+}
+.fx-underline:hover::after { transform: scaleX(1); }
+
+/* pulse: a soft ring keeps breathing around the main call to action */
+@keyframes ping-ring {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 55%, transparent); }
+  70%, 100% { box-shadow: 0 0 0 16px transparent; }
+}
+.fx-pulse { animation: ping-ring 2.2s ease-out infinite; }
+
+/* glow: golden breathing light for Premium */
+@keyframes gold-glow {
+  from { box-shadow: 0 0 6px 0 color-mix(in srgb, var(--accent) 50%, transparent); }
+  to { box-shadow: 0 0 26px 4px color-mix(in srgb, var(--accent) 80%, transparent); }
+}
+.fx-glow { animation: gold-glow 1.6s ease-in-out infinite alternate; }
+
+/* wiggle: the icon inside shakes on hover */
+@keyframes wiggle { 0%, 100% { rotate: 0deg; } 25% { rotate: -18deg; } 75% { rotate: 18deg; } }
+.fx-wiggle:hover svg { animation: wiggle .55s ease-in-out; }
+
+/* arrow: the icon slides forward on hover */
+.fx-arrow svg { transition: transform .25s ease; }
+.fx-arrow:hover svg { transform: translateX(5px); }
+
+/* jelly: squishes when pressed */
+@keyframes jelly {
+  0% { scale: 1 1; } 30% { scale: 1.18 .82; } 50% { scale: .9 1.1; } 70% { scale: 1.05 .97; } 100% { scale: 1 1; }
+}
+.fx-jelly:active { animation: jelly .45s; }
+
+/* shake: a small warning shake for risky buttons */
+@keyframes shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+.fx-shake:hover { animation: shake .4s; }
+
+/* key: a tactile keycap that really goes down when pressed */
+.fx-key {
+  box-shadow: 0 5px 0 0 color-mix(in srgb, var(--primary) 60%, #000), 0 16px 24px -12px rgba(0,0,0,.55);
+  transition: transform .12s, box-shadow .12s;
+}
+.fx-key:hover:not(:disabled) { transform: translateY(-1px); }
+.fx-key:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 0 color-mix(in srgb, var(--primary) 60%, #000), 0 6px 10px -6px rgba(0,0,0,.5);
+}
+
+/* ripple: a circle spreads from the click point (added by JS in motion-fx.jsx) */
+.fx-ripple { position: relative; overflow: hidden; }
+.ripple {
+  position: absolute; border-radius: 9999px; pointer-events: none; background: rgba(255,255,255,.45);
+  transform: scale(0); animation: ripple .6s ease-out forwards;
+}
+.fx-slide .ripple { background: color-mix(in srgb, var(--primary) 35%, transparent); }
+@keyframes ripple { to { transform: scale(1); opacity: 0; } }
+
+/* Intro screen: hides itself after 4s even if JavaScript fails */
+@keyframes intro-failsafe { to { opacity: 0; visibility: hidden; } }
+.intro-failsafe { animation: intro-failsafe .01s 4s forwards; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .marquee-track, .ring-spin, .skeleton { animation: none; }
+  .marquee-track, .ring-spin, .skeleton, .fx-pulse, .fx-glow { animation: none; }
+  .fx-shine::after, .ripple { display: none; }
 }
