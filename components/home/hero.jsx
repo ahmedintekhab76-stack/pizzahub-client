@@ -53,8 +53,20 @@ export function Hero() {
           <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-1.5 text-sm font-semibold">
             <span className="size-2 rounded-full bg-primary" /> Wood-fired taste, delivered fresh
           </p>
-          <h1 className="text-5xl font-extrabold leading-[1.02] sm:text-6xl lg:text-7xl">
-            Hot &amp; Fresh <span className="text-ember">Pizza</span> Delivered to Your Door
+          <h1 className="text-5xl font-extrabold leading-[1.02] sm:text-6xl lg:text-7xl" aria-label="Hot and Fresh Pizza Delivered to Your Door">
+            {[["Hot"], ["&"], ["Fresh"], ["Pizza", "text-ember"], ["Delivered"], ["to"], ["Your"], ["Door"]].map(([word, style], i) => (
+              <span key={i} aria-hidden="true" className="inline-block overflow-hidden pb-[0.12em] align-bottom">
+                <motion.span
+                  className={`inline-block ${style || ""}`}
+                  initial={{ y: "110%" }}
+                  animate={{ y: 0 }}
+                  transition={{ duration: 0.7, delay: 0.2 + i * 0.07, ease: [0.2, 0.7, 0.2, 1] }}
+                >
+                  {word}
+                </motion.span>
+                {"\u00a0"}
+              </span>
+            ))}
           </h1>
           <p className="mt-6 max-w-lg text-lg text-muted">
             Find local pizza shops, compare their menus and order your favourite slice for the day you want.
@@ -62,12 +74,12 @@ export function Hero() {
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Magnetic>
-              <Button asChild>
+              <Button asChild fx="pulse">
                 <Link href="/menu">Explore Pizza Menu</Link>
               </Button>
             </Magnetic>
             <Magnetic>
-              <Button variant="outline" onClick={surprise} disabled={busy}>
+              <Button variant="outline" fx="wiggle" onClick={surprise} disabled={busy}>
                 <Dices className="size-4" /> {busy ? "Picking..." : "Surprise me"}
               </Button>
             </Magnetic>
