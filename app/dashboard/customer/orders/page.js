@@ -46,7 +46,7 @@ export default function MyOrders() {
                 <td>
                   <div className="flex gap-2">
                     <Button asChild size="sm" variant="outline"><Link href={`/dashboard/customer/orders/${o._id}`}>Details</Link></Button>
-                    {o.status === "pending" && <Button size="sm" onClick={() => cancel(o._id)}>Cancel</Button>}
+                    {o.status === "pending" && <Button size="sm" fx="shake" onClick={() => cancel(o._id)}>Cancel</Button>}
                   </div>
                 </td>
               </tr>

@@ -59,7 +59,7 @@ export default function ManageItems() {
                     {item.status !== "approved" && <Button size="sm" onClick={() => setItemStatus(item._id, "approved")}>Approve</Button>}
                     {item.status === "pending" && <Button size="sm" variant="outline" onClick={() => setItemStatus(item._id, "rejected")}>Reject</Button>}
                     {item.status === "approved" && <Button size="sm" variant="outline" onClick={() => setItemStatus(item._id, "inactive")}>Deactivate</Button>}
-                    <Button size="sm" variant="ghost" onClick={() => window.confirm(`Delete ${item.itemName}?`) && run(item._id, { method: "DELETE" }, "Item deleted")}>Delete</Button>
+                    <Button size="sm" variant="ghost" fx="shake" onClick={() => window.confirm(`Delete ${item.itemName}?`) && run(item._id, { method: "DELETE" }, "Item deleted")}>Delete</Button>
                   </div>
                 </td>
               </tr>

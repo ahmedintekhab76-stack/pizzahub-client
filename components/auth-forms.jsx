@@ -71,7 +71,7 @@ export function SignInForm() {
       <form onSubmit={submit} className="space-y-4">
         <Field label="Email"><Input type="email" name="email" required /></Field>
         <Field label="Password"><Input type="password" name="password" required /></Field>
-        <Button className="w-full" disabled={busy}>{busy ? "Signing in..." : "Sign In"}</Button>
+        <Button fx="arrow" className="w-full" disabled={busy}>{busy ? "Signing in..." : "Sign In"}</Button>
       </form>
       <GoogleButton callbackURL={next} />
       <p className="text-center text-sm">New here? <Link className="font-bold text-primary" href="/sign-up">Sign Up</Link></p>
@@ -114,7 +114,7 @@ export function SignUpForm() {
           </NativeSelect>
         </Field>
         {role === "vendor" && <Field label="Restaurant Name"><Input name="businessName" required maxLength={80} /></Field>}
-        <Button className="w-full" disabled={busy}>{busy ? "Creating account..." : "Create Account"}</Button>
+        <Button fx="jelly" className="w-full" disabled={busy}>{busy ? "Creating account..." : "Create Account"}</Button>
       </form>
       <GoogleButton callbackURL={next} />
       <p className="text-center text-xs text-muted">With Google you choose your role after signing in.</p>

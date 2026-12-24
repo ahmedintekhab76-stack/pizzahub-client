@@ -57,7 +57,7 @@ export default function Subscription() {
                   {!d.cancelAtPeriodEnd && <Button variant="outline" size="sm" onClick={cancel}>Cancel subscription</Button>}
                 </div>
               ) : (
-                <Button className="mt-4" onClick={upgrade} disabled={busy}>
+                <Button fx="glow" className="mt-4" onClick={upgrade} disabled={busy}>
                   {busy ? "Opening payment..." : "Upgrade to Premium"}
                 </Button>
               )}

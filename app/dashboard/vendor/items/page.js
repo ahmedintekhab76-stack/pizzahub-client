@@ -25,7 +25,7 @@ export default function MyItems() {
   return (
     <>
       <PageTitle title="My Menu Items">Items appear to customers only after admin approval.</PageTitle>
-      <Button asChild className="mb-4"><Link href="/dashboard/vendor/items/new">Add Menu Item</Link></Button>
+      <Button asChild fx="wiggle" className="mb-4"><Link href="/dashboard/vendor/items/new">Add Menu Item</Link></Button>
       <DataView state={state}>
         {(items) => items.length === 0 ? <EmptyState title="No items yet" /> : (
           <DataTable columns={["Item", "Price", "Status", "Actions"]}>
@@ -52,7 +52,7 @@ export default function MyItems() {
                         {item.status === "inactive" ? "Activate" : "Deactivate"}
                       </Button>
                     )}
-                    <Button size="sm" onClick={() => window.confirm(`Delete ${item.itemName}?`) &&
+                    <Button size="sm" fx="shake" onClick={() => window.confirm(`Delete ${item.itemName}?`) &&
                       run(`/api/vendor/items/${item._id}`, { method: "DELETE" }, "Item deleted")}>
                       Delete
                     </Button>

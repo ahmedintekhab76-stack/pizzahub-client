@@ -37,7 +37,7 @@ export default function CustomerOrders() {
                 <td>
                   {o.status === "pending" && (
                     <div className="flex gap-2">
-                      <Button size="sm" onClick={() => decide(o._id, "accepted")}>Accept</Button>
+                      <Button size="sm" fx="jelly" onClick={() => decide(o._id, "accepted")}>Accept</Button>
                       <Button size="sm" variant="outline" onClick={() => decide(o._id, "rejected")}>Reject</Button>
                     </div>
                   )}

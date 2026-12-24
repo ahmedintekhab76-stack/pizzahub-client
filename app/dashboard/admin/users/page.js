@@ -63,7 +63,7 @@ export default function ManageUsers() {
                 <td>
                   <div className="flex gap-2">
                     <Button size="sm" variant="outline" onClick={() => setDetails(u)}>Details</Button>
-                    {u.role !== "admin" && <Button size="sm" onClick={() => toggleBlock(u)}>{u.isBlocked ? "Unblock" : "Block"}</Button>}
+                    {u.role !== "admin" && <Button size="sm" fx="shake" onClick={() => toggleBlock(u)}>{u.isBlocked ? "Unblock" : "Block"}</Button>}
                   </div>
                 </td>
               </tr>
